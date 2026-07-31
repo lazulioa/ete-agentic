@@ -1,0 +1,27 @@
+[project]
+name = "ete-agentic"
+version = "0.1.0"
+description = "Agentic gateway for spatial decision intelligence and risk governance: LLM translates, deterministic engine computes, every record signed."
+requires-python = ">=3.10"
+dependencies = [
+  "shapely>=2.0",
+  "scipy>=1.11",
+  "networkx>=3.1",
+  "httpx>=0.27",
+  "cryptography>=42",
+  "h5py>=3.10",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

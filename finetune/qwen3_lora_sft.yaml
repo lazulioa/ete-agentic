@@ -1,0 +1,40 @@
+# ÉTÈ Legal-to-Logic · LoRA SFT via LLaMA-Factory (hiyouga/LLaMA-Factory)
+# run from the LLaMA-Factory checkout:
+#   llamafactory-cli train /path/to/ete-agentic/finetune/qwen3_lora_sft.yaml
+
+### model
+model_name_or_path: Qwen/Qwen3-8B
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+### dataset
+dataset: legal_to_logic_sft
+dataset_dir: /path/to/ete-agentic/finetune   # <- point at this repo's finetune/ dir
+template: qwen3
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: saves/ete-legal-to-logic/qwen3-8b/lora
+logging_steps: 5
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true

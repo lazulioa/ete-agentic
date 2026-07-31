@@ -1,0 +1,10 @@
+{
+  "legal_to_logic_sft": {
+    "file_name": "data/legal_to_logic_sft.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}

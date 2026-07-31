@@ -1,0 +1,27 @@
+[
+  {
+    "instruction": "Translate the following legal or regulatory clause into a RuleSet JSON with keys: envelope_id, source_instrument, envelope {geometry (GeoJSON Polygon, WGS84 lon/lat), altitude_band_m [min, max|null]}, rules, ambiguity_notes. Respond with a single JSON object only.",
+    "input": "低空走廊规范（示例）§3.2：城市物流无人机仅可在指定走廊 CORRIDOR-BX-07 内运行，该走廊沿经度 13.38 至 13.42、纬度 52.50 至 52.52 划设，飞行高度限于地面以上 60 米至 120 米。",
+    "output": "{\"envelope_id\": \"corridor-bx-07\", \"source_instrument\": \"低空走廊规范（示例）§3.2\", \"envelope\": {\"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[13.38, 52.50], [13.42, 52.50], [13.42, 52.52], [13.38, 52.52], [13.38, 52.50]]]}, \"altitude_band_m\": [60, 120]}, \"rules\": {\"permitted_use\": \"urban logistics UAV\", \"containment\": \"operation only inside corridor geometry and altitude band\"}, \"ambiguity_notes\": []}"
+  },
+  {
+    "instruction": "Translate the following legal or regulatory clause into a RuleSet JSON with keys: envelope_id, source_instrument, envelope {geometry (GeoJSON Polygon, WGS84 lon/lat), altitude_band_m [min, max|null]}, rules, ambiguity_notes. Respond with a single JSON object only.",
+    "input": "EU CSDDD (illustrative) Art. 8: The operator shall ensure that transport activities within the port perimeter of Zone P, bounded by longitudes 4.28 to 4.34 and latitudes 51.28 to 51.32, are subject to continuous due-diligence telemetry.",
+    "output": "{\"envelope_id\": \"port-zone-p\", \"source_instrument\": \"EU CSDDD (illustrative) Art. 8\", \"envelope\": {\"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[4.28, 51.28], [4.34, 51.28], [4.34, 51.32], [4.28, 51.32], [4.28, 51.28]]]}, \"altitude_band_m\": [0, null]}, \"rules\": {\"obligation\": \"continuous due-diligence telemetry for transport activities\", \"scope\": \"port perimeter Zone P\"}, \"ambiguity_notes\": [\"'continuous' cadence unspecified; engine default sampling applies\"]}"
+  },
+  {
+    "instruction": "Translate the following legal or regulatory clause into a RuleSet JSON with keys: envelope_id, source_instrument, envelope {geometry (GeoJSON Polygon, WGS84 lon/lat), altitude_band_m [min, max|null]}, rules, ambiguity_notes. Respond with a single JSON object only.",
+    "input": "GB 标准（示例）第 5.1 条：矿区作业机器人须在围栏坐标（经度 116.30 至 116.35，纬度 39.90 至 39.94）范围内作业，禁止进入任何居民缓冲区。",
+    "output": "{\"envelope_id\": \"mine-fence-01\", \"source_instrument\": \"GB 标准（示例）第 5.1 条\", \"envelope\": {\"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[116.30, 39.90], [116.35, 39.90], [116.35, 39.94], [116.30, 39.94], [116.30, 39.90]]]}, \"altitude_band_m\": [0, null]}, \"rules\": {\"permitted_use\": \"mining operation robots\", \"exclusion\": \"residential buffer zones\"}, \"ambiguity_notes\": [\"residential buffer geometry not given in clause; requires companion dataset\"]}"
+  },
+  {
+    "instruction": "Translate the following legal or regulatory clause into a RuleSet JSON with keys: envelope_id, source_instrument, envelope {geometry (GeoJSON Polygon, WGS84 lon/lat), altitude_band_m [min, max|null]}, rules, ambiguity_notes. Respond with a single JSON object only.",
+    "input": "AI Act (illustrative) high-risk deployment condition: autonomous ground vehicles operating in test district T-9 (longitudes 2.30 to 2.36, latitudes 48.84 to 48.87) must log every trajectory sample and remain below 0 m of vertical displacement (ground operation only).",
+    "output": "{\"envelope_id\": \"test-district-t9\", \"source_instrument\": \"AI Act (illustrative) high-risk deployment condition\", \"envelope\": {\"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[2.30, 48.84], [2.36, 48.84], [2.36, 48.87], [2.30, 48.87], [2.30, 48.84]]]}, \"altitude_band_m\": [0, 0]}, \"rules\": {\"logging\": \"every trajectory sample\", \"mode\": \"ground operation only\"}, \"ambiguity_notes\": []}"
+  },
+  {
+    "instruction": "Translate the following legal or regulatory clause into a memory RuleSet JSON with keys: ruleset_id, source_instrument, zones [{zone_id, label, geometry (GeoJSON Polygon, local metric frame), retention_seconds, processing, legal_basis}]. Respond with a single JSON object only.",
+    "input": "Works-council agreement (illustrative) §7 with GDPR Art. 5(1)(e) and Art. 17: the employee break area, bounded locally by x -20 to 20 and y 12 to 40 meters, is a physical privacy refuge. Any biometric or visual data captured by autonomous systems in this area shall not be stored: retention period zero, immediate destruction on capture.",
+    "output": "{\"ruleset_id\": \"break-area-memory-v1\", \"source_instrument\": \"Works-council agreement (illustrative) §7; GDPR Art. 5(1)(e), Art. 17\", \"zones\": [{\"zone_id\": \"employee-break-area\", \"label\": \"red\", \"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[-20, 12], [20, 12], [20, 40], [-20, 40], [-20, 12]]]}, \"retention_seconds\": 0, \"processing\": \"spatial amnesia: immediate destruction on capture\", \"legal_basis\": \"GDPR Art. 17; works-council agreement: physical privacy refuge\"}]}"
+  }
+]

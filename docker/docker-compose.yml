@@ -1,0 +1,19 @@
+# Non-intrusive overlay: the gateway container plus the finetuned model server.
+# Run the model server on a GPU host via LLaMA-Factory (see finetune/README.md),
+# or point ETE_LLM_BASE_URL at any OpenAI-compatible endpoint.
+services:
+  gateway:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    environment:
+      ETE_LLM_BASE_URL: http://model:8000/v1
+      ETE_LLM_MODEL: ete-legal-to-logic
+    depends_on: [model]
+  model:
+    image: hiyouga/llamafactory:latest
+    command: llamafactory-cli api /workspace/finetune/qwen3_api.yaml infer_backend=vllm
+    ports: ["8000:8000"]
+    volumes: ["../finetune:/workspace/finetune", "../models:/workspace/models"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]

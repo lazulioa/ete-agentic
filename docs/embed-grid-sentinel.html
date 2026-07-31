@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉTÈ · Agent Gateway · live embed</title>
+<!--
+  GRID SENTINEL EMBED · for www.ete.institute
+  ============================================
+  This file works two ways:
+
+  1. As a standalone page: open it in a browser, or serve it at
+     ete.institute/#/gateway as its own route.
+
+  2. As a section inside the existing single-page site: copy everything
+     between the SNIPPET START and SNIPPET END markers below and paste it
+     into the site's HTML where the section should appear (for instance
+     between "02 Trust-as-a-Service" and "03 Methodology"). The snippet
+     carries its own scoped styles (.ete-gw prefix) so it will not
+     disturb the site's existing CSS.
+
+  BEFORE PUBLISHING, replace ONE value:
+     https://YOUR-USERNAME-ete-grid-sentinel.hf.space
+  with the real Space subdomain. The pattern is
+     https://<owner>-<space-name>.hf.space
+  lowercased, with dots and underscores turned into dashes. It is shown
+  on the Space page under the three-dot menu > "Embed this Space".
+
+  PRIVACY, kept consistent with the site's published notice:
+  the instrument loads only after the visitor clicks RUN. Until then this
+  section makes zero third-party requests. After the click, the iframe
+  talks to *.hf.space (Hugging Face). Add one line to the privacy notice:
+  "The Agent Gateway section, when activated by click, loads the live
+  instrument from huggingface.co infrastructure (*.hf.space)."
+-->
+<style>
+  body { margin: 0; background: #ffffff; }
+  .demo-frame { max-width: 880px; margin: 0 auto; padding: 4rem 1.5rem; }
+</style>
+</head>
+<body>
+<div class="demo-frame">
+
+<!-- ==================== SNIPPET START · copy from here ==================== -->
+<section class="ete-gw" id="gateway">
+  <style>
+    .ete-gw {
+      --gw-slate: #26384d; --gw-oxide: #a8432f; --gw-paper: #ffffff;
+      font-family: "Times New Roman", Times, serif;
+      color: var(--gw-slate); background: var(--gw-paper);
+    }
+    .ete-gw .gw-num {
+      font-size: 0.78rem; letter-spacing: 0.24em; color: var(--gw-oxide);
+      text-transform: uppercase;
+    }
+    .ete-gw h2 {
+      font-size: 1.7rem; font-weight: 400; margin: 0.3rem 0 1rem;
+    }
+    .ete-gw h2 i { font-style: italic; color: var(--gw-oxide); }
+    .ete-gw p { max-width: 62ch; line-height: 1.55; margin: 0 0 0.9rem; }
+    .ete-gw .gw-panel {
+      border: 1px solid var(--gw-slate); margin-top: 1.2rem;
+      min-height: 340px; position: relative;
+    }
+    .ete-gw .gw-gate {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+      text-align: center; padding: 2rem;
+    }
+    .ete-gw .gw-gate small {
+      font-size: 0.78rem; letter-spacing: 0.14em; opacity: 0.75; max-width: 46ch;
+    }
+    .ete-gw .gw-run {
+      font-family: inherit; font-size: 0.85rem; letter-spacing: 0.22em;
+      text-transform: uppercase; cursor: pointer;
+      color: var(--gw-oxide); background: var(--gw-paper);
+      border: 1px solid var(--gw-oxide); padding: 0.75rem 1.6rem;
+    }
+    .ete-gw .gw-run:hover { background: var(--gw-oxide); color: var(--gw-paper); }
+    .ete-gw iframe {
+      width: 100%; height: 1100px; border: 0; display: block; background: var(--gw-paper);
+    }
+    .ete-gw .gw-foot {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.12em; margin-top: 0.6rem;
+    }
+    .ete-gw .gw-foot a {
+      color: var(--gw-oxide); text-decoration: none;
+      border-bottom: 1px solid var(--gw-oxide);
+    }
+    @media (max-width: 640px) { .ete-gw iframe { height: 1400px; } }
+  </style>
+
+  <span class="gw-num">G+ · Agent Gateway · 智能体网关 · live</span>
+  <h2>The judgment layer, <i>running in this page.</i></h2>
+  <p>
+    Grid Sentinel, the ete-agentic instrument, live from its Hugging Face
+    deployment: the drone-airspace audit, TriWorldBench embodied-trajectory
+    auditing, and the Kimi K3 translation layer. The model translates, the
+    deterministic engine computes, every record is signed.
+    大模型只做翻译, 确定性引擎负责计算, 每一条记录都带有签名。
+  </p>
+
+  <div class="gw-panel">
+    <div class="gw-gate" id="gw-gate">
+      <small>
+        The instrument loads on demand. Activating it connects this page to
+        the live deployment on huggingface.co infrastructure (*.hf.space);
+        until then, nothing leaves your device.
+      </small>
+      <button class="gw-run" id="gw-run" type="button">Run the instrument →</button>
+    </div>
+  </div>
+
+  <div class="gw-foot">
+    <span>signed · re-runnable · third-party verifiable</span>
+    <span>
+      <a href="https://YOUR-USERNAME-ete-grid-sentinel.hf.space"
+         target="_blank" rel="noopener">open full screen ↗</a>
+    </span>
+  </div>
+
+  <script>
+    (function () {
+      var SPACE_URL = "https://YOUR-USERNAME-ete-grid-sentinel.hf.space";
+      var gate = document.getElementById("gw-gate");
+      var btn = document.getElementById("gw-run");
+      if (!gate || !btn) return;
+      btn.addEventListener("click", function () {
+        var frame = document.createElement("iframe");
+        frame.src = SPACE_URL;
+        frame.title = "ÉTÈ Grid Sentinel · live audit gateway";
+        frame.loading = "lazy";
+        frame.setAttribute("allow", "clipboard-write");
+        gate.parentNode.appendChild(frame);
+        gate.remove();
+      });
+    })();
+  </script>
+</section>
+<!-- ==================== SNIPPET END · copy to here ======================= -->
+
+</div>
+</body>
+</html>

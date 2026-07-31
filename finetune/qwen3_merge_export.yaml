@@ -1,0 +1,10 @@
+# Merge the LoRA adapter into a deployable model, then serve it.
+#   llamafactory-cli export /path/to/ete-agentic/finetune/qwen3_merge_export.yaml
+model_name_or_path: Qwen/Qwen3-8B
+adapter_name_or_path: saves/ete-legal-to-logic/qwen3-8b/lora
+template: qwen3
+trust_remote_code: true
+export_dir: models/ete-legal-to-logic
+export_size: 4
+export_device: auto
+export_legacy_format: false

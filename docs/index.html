@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ete-agentic · 永地耳智能体网关</title>
+<style>
+  :root {
+    --slate: #26384d;
+    --oxide: #a8432f;
+    --paper: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--slate);
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  .kicker {
+    font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase;
+    border-bottom: 1px solid var(--slate); padding-bottom: 0.6rem;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .kicker em { font-style: normal; color: var(--oxide); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 400; margin: 2.2rem 0 0.4rem; }
+  h1 i { font-style: italic; color: var(--oxide); }
+  .sub { font-size: 1.05rem; margin-bottom: 3rem; }
+  .zh { display: block; font-size: 0.95rem; margin-top: 0.2rem; }
+  section { margin-top: 3.2rem; }
+  .num { font-size: 0.78rem; letter-spacing: 0.24em; color: var(--oxide); }
+  h2 { font-size: 1.5rem; font-weight: 400; margin: 0.3rem 0 1rem; }
+  h2 i { font-style: italic; color: var(--oxide); }
+  p { max-width: 60ch; margin-bottom: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem 0.55rem 0; border-top: 1px solid var(--slate); vertical-align: top; }
+  th { font-weight: 400; font-style: italic; }
+  td:first-child { color: var(--oxide); white-space: nowrap; }
+  pre {
+    font-family: "Courier New", monospace; font-size: 0.82rem;
+    border: 1px solid var(--slate); padding: 1rem 1.2rem; overflow-x: auto;
+    margin-top: 1rem;
+  }
+  a { color: var(--oxide); text-decoration: none; border-bottom: 1px solid var(--oxide); }
+  footer { margin-top: 5rem; padding-top: 0.8rem; border-top: 1px solid var(--slate);
+           font-size: 0.8rem; letter-spacing: 0.12em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">
+    <span>永地耳 ÉTÈ · <em>ete-agentic</em></span>
+    <span>可计算治理 · 2026</span>
+  </div>
+
+  <h1>The judgment layer, <i>as running code.</i></h1>
+  <p class="sub">
+    An agentic gateway for spatial decision intelligence and risk governance.
+    <span class="zh">坐落在物理世界与执行遥测之上的裁判层, 把空间、法律与机器行为转化为签名、可重算的证据。</span>
+  </p>
+
+  <section>
+    <span class="num">01 · PRINCIPLE</span>
+    <h2>The model translates, the engine <i>computes.</i></h2>
+    <p>
+      One finetuned model handles semantics: legal clauses in, RuleSet JSON out.
+      Every number, boundary and distance comes from a deterministic engine that
+      any third party can re-run to the same digest. 大模型只做翻译, 绝不参与算数。
+    </p>
+  </section>
+
+  <section>
+    <span class="num">02 · FOUR AGENTS · 四大智能体</span>
+    <h2>One loop, four <i>instruments.</i></h2>
+    <table>
+      <tr><th>Agent</th><th>Does</th><th>Emits</th></tr>
+      <tr><td>I · Legal-to-Logic</td><td>法律契约解析: clause into OGC envelope, f: Space → RuleSet</td><td>compiled regulatory envelope</td></tr>
+      <tr><td>II · Telemetry &amp; Sandbox</td><td>遥测沙箱: raw tracks swept against the envelope, rerun-verified</td><td>timestamped breach events</td></tr>
+      <tr><td>III · Trust &amp; Risk</td><td>信任引擎: trust measured as a distance d(x, y), graded A / B / C</td><td>signed trust reading</td></tr>
+      <tr><td>IV · Governance Graph</td><td>问责图谱: breach traced through guarantees and command chains</td><td>named accountable party</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <span class="num">03 · FOUR GUARDRAILS · 四道护栏</span>
+    <h2>Structural, not <i>advisory.</i></h2>
+    <p>
+      证据强制 · no record without sources. 计算一致 · every deterministic step runs
+      twice and must match. 置信分级 · uncertainty is graded and always shown.
+      行动审批 · high-impact actions require a human sign-off token. Each guardrail
+      is enforced in code paths, so bypassing one is a raised exception, never a
+      quiet degradation.
+    </p>
+  </section>
+
+  <section>
+    <span class="num">04 · FINETUNING</span>
+    <h2>One translator, tuned with <i>LLaMA-Factory.</i></h2>
+    <pre>llamafactory-cli train  finetune/qwen3_lora_sft.yaml
+llamafactory-cli export finetune/qwen3_merge_export.yaml
+API_PORT=8000 llamafactory-cli api finetune/qwen3_api.yaml infer_backend=vllm</pre>
+    <p>
+      Qwen3 base, LoRA adapter, clause-to-RuleSet pairs in alpaca format, served
+      OpenAI-compatible. The gateway sees only the API, so the base model is a
+      configuration choice.
+    </p>
+  </section>
+
+  <section>
+    <span class="num">05 · RUN IT</span>
+    <h2>Offline first, hardware <i>ready.</i></h2>
+    <pre>pip install -e ".[dev]"
+python examples/demo_run.py   # full loop, no GPU required</pre>
+    <p>
+      Signing ships as Ed25519 with a pluggable backend for post-quantum schemes
+      and HSM / FPGA signing paths: high-frequency spatial checks are designed to
+      move down into secure hardware as the platform matures.
+    </p>
+  </section>
+
+  <footer>
+    <span>ÉTÈ Institute · Eternal Terra Ear · 永地耳</span>
+    <span><a href="https://www.ete.institute">ete.institute</a> · partnership@ete.institute</span>
+  </footer>
+
+</div>
+</body>
+</html>
